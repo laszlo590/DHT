@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DHT | Digitális Hirdető Tábla - Projektterv</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #dee4e9;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c2f;
+            line-height: 1.4;
+        }
+
+        /* fő konténer – tervdokumentáció stílus */
+        .project-document {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header: letisztult, professzionális */
+        .doc-header {
+            background: #0a2b33;
+            padding: 2.5rem 3rem;
+            color: white;
+        }
+        .doc-header h1 {
+            font-size: 2.7rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            border-left: 5px solid #e7b42c;
+            padding-left: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+        .doc-header .tagline {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            letter-spacing: 0.2px;
+        }
+        .doc-header .ref-code {
+            margin-top: 0.8rem;
+            font-size: 0.75rem;
+            font-family: monospace;
+            opacity: 0.6;
+        }
+
+        /* tartalom blokkok */
+        .document-body {
+            padding: 2rem 2.8rem;
+            background: #ffffff;
+        }
+
+        .section {
+            margin-bottom: 2.8rem;
+            border-bottom: 1px solid #e4ecef;
+            padding-bottom: 2rem;
+        }
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .section-marker {
+            width: 8px;
+            height: 32px;
+            background: #e7b42c;
+            border-radius: 4px;
+        }
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #164450;
+            letter-spacing: -0.3px;
+        }
+
+        /* 2 oszlopos elrendezések */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+        .col {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .info-card {
+            background: #f9fbfc;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #e2edf2;
+            transition: 0.1s;
+        }
+        .info-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0a3b44;
+            margin-bottom: 1rem;
+            border-left: 3px solid #e7b42c;
+            padding-left: 0.75rem;
+        }
+
+        .list-styled {
+            list-style: none;
+            padding-left: 0;
+        }
+        .list-styled li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.3rem;
+            position: relative;
+            font-weight: 450;
+            color: #244c56;
+        }
+        .list-styled li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #e7b42c;
+            font-weight: 600;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+        .badge {
+            background: #eff5f7;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1b5e6e;
+            letter-spacing: 0.2px;
+            border: 1px solid #d4e2e8;
+        }
+
+        .highlight-box {
+            background: #fef7e8;
+            border-left: 4px solid #e7b42c;
+            padding: 1.2rem 1.6rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+
+        .grid-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .benefit-item {
+            flex: 1 1 180px;
+            background: #fefcf5;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            border: 1px solid #eae4d5;
+            font-weight: 500;
+            color: #2c5a64;
+        }
+
+        .step-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        .step {
+            background: #fafdfe;
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            flex: 1;
+            min-width: 150px;
+            border-top: 3px solid #e7b42c;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .step strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: #164450;
+        }
+
+        .cost-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .cost-card {
+            background: #f9fafb;
+            border-radius: 1rem;
+            padding: 1rem;
+            flex: 1;
+            border: 1px solid #dee9ef;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #cbdde6, transparent);
+        }
+
+        .footer-note {
+            background: #f2f6f8;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5b7c8a;
+            border-top: 1px solid #e0eaef;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 750px) {
+            .document-body {
+                padding: 1.5rem;
+            }
+            .doc-header h1 {
+                font-size: 1.8rem;
+            }
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="project-document">
+    <div class="doc-header">
+        <h1>DHT <span style="font-weight:400;">| Digitális Hirdető Tábla</span></h1>
+        <div class="tagline">Projektterv – Iskolai büfé részére · Hatékony, modern információs rendszer</div>
+        <div class="ref-code">verzió 2.0 · megvalósíthatósági dokumentáció</div>
+    </div>
+
+    <div class="document-body">
+        <!-- 1. PROJEKT CÉLJA -->
+        <div class="section">
+            <div class="section-title">
+                <div class="section-marker"></div>
+                <h2>1. Projekt célja</h2>
+            </div>
+            <div class="two-columns">
+                <div class="col">
+                    <p style="font-size:1.05rem; line-height:1.45; color:#2c4e5a;">A DHT rendszer bevezetésével az iskolai büfé egy <strong>digitális, központilag kezelt hirdető felületet</strong> kap, amely látványosan mutatja be a termékeket, akciókat és napi információkat. Cél a diákok gyors, pontos és figyelemfelkeltő tájékoztatása, valamint a papíralapú megoldások kiváltása.</p>
+                </div>
+                <div class="col">
+                    <div class="info-card">
+                        <h3>Fő stratégiai célok</h3>
+                        <ul class="list-styled">
+                            <li>Valós idejű tartalomfrissítés</li>
+                            <li>Látványos prezentáció impulzusvásárlás ösztönzésére</li>
+                            <li>Higienikus, érintésmentes információátadás</li>
+                            <li>Rendszeres és időzített promóciós tartalmak</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PROJEKT INDOKOLTSÁGA -->
+        <div class="section">
+            <div class="section-title">
+                <div class="section-marker"></div>
+                <h2>2. Projekt indokoltsága</h2>
+            </div>
+            <div class="two-columns">
+                <div class="col">
+                    <div class="info-card" style="background:#fff6ed;">
+                        <h3>Hagyományos papíralapú megoldások</h3>
+                        <ul class="list-styled">
+                            <li>Nehezen frissíthető árak és terméklista</li>
+                            <li>Alacsony vizuális vonzerő, kevés figyelemfelkeltő hatás</li>
+                            <li>Gyors elavulás, újranyomtatási költségek</li>
+                            <li>Környezeti teher (papírhulladék)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="info-card" style="background:#f2faf3;">
+                        <h3>A digitális megoldás előnyei</h3>
+                        <ul class="list-styled">
+                            <li>Azonnali ár-, kínálat- és akciófrissítés</li>
+                            <li>Látványos, dinamikus megjelenés (mozgókép, színek)</li>
+                            <li>Impulzusvásárlás növelése időzített ajánlatokkal</li>
+                            <li>Higénikus megoldás – érintésmentes információközlés</li>
+                            <li>Költséghatékony hosszú távon (nincs nyomtatás)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <strong>Indoklás összegzése:</strong> A hagyományos módszerek korlátai miatt a büfé kihagyott bevételi lehetőségeket és nem megfelelő kommunikációt tapasztal. A digitális tábla növeli az eladásokat, megújítja az iskolai büfé imázsát.
+            </div>
+        </div>
+
+        <!-- 3. RENDSZER FŐ ELEMEI (hardver + szoftver) -->
+        <div class="section">
+            <div class="section-title">
+                <div class="section-marker"></div>
+                <h2>3. A rendszer fő elemei</h2>
+            </div>
+            <div class="two-columns">
+                <div class="col">
+                    <div class="info-card">
+                        <h3>Hardver környezet</h3>
+                        <ul class="list-styled">
+                            <li><strong>Kijelző egység:</strong> nagyfelbontású TV vagy monitor (pult felett rögzítve)</li>
+                            <li><strong>Médialejátszó eszköz:</strong> mini PC, Raspberry Pi vagy dedikált médialejátszó</li>
+                            <li><strong>Internetkapcsolat:</strong> opcionális, de ajánlott a távoli adminisztrációhoz</li>
+                            <li><strong>Mechanikai rögzítés:</strong> biztonságos, állítható konzol, kábelcsatornázás</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="info-card">
+                        <h3>Szoftver komponensek</h3>
+                        <ul class="list-styled">
+                            <li><strong>Tartalomkezelő felület:</strong> webes dashboard (egyszerű szerkesztés)</li>
+                            <li><strong>Lejátszó szoftver:</strong> automatikus indítás, ciklikus megjelenítés</li>
+                            <li><strong>Időzítési modul:</strong> tartalomváltás meghatározott időpontokban</li>
+                            <li><strong>Offline mód:</strong> előre letöltött médiatár hálózati kimaradás esetén</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="badge-list" style="margin-top: 1rem;">
+                <span class="badge">HDMI / DisplayPort csatlakozás</span>
+                <span class="badge">Felhőalapú vagy helyi admin felület</span>
+                <span class="badge">Automatikus újraindítás</span>
+                <span class="badge">Távfelügyeleti protokoll</span>
+            </div>
+        </div>
+
+        <!-- 4. MEGJELENÍTHETŐ TARTALMAK -->
+        <div class="section">
+            <div class="section-title">
+                <div class="section-marker"></div>
+                <h2>4. Megjeleníthető tartalmak</h2>
+            </div>
+            <div class="badge-list">
+                <span class="badge">Napi árlista</span>
+                <span class="badge">Akciók, kedvezmények</span>
+                <span class="badge">Új termékek bemutatása</span>
+                <span class="badge">Menüajánlatok</span>
+                <span class="badge">Egészséges étkezési tippek</span>
+                <span class="badge">Figyelemfelkeltő képek és videók</span>
+                <span class="badge">Dinamikus, automatikus lejátszási sorrend</span>
+                <span class="badge">Havi tematikus kampányok</span>
+            </div>
+            <div class="highlight-box" style="margin-top: 1rem;">
+                A rendszer támogatja a képek, rövid videók, szöveges táblák és QR kódok kevert megjelenítését. Az időzítő segítségével különböző napszakokhoz (reggeli csúcs, ebédszünet, délutáni órák) eltérő tartalmak rendelhetők.
+            </div>
+        </div>
+
+        <!-- 5. AUTOMATIZMUS ÉS HATÉKONYSÁG -->
+        <div class="section">
+            <div class="section-title">
+                <div class="section-marker"></div>
+                <h2>5. Automatikus funkciók & üzemeltetési előnyök</h2>
+            </div>
+            <div class="grid-benefits">
+                <div class="benefit-item">Ciklikus, időzített tartalomváltás</div>
+                <div class="benefit-item">Távvezérelhető tartalomfrissítés</div>
+                <div class="benefit-item">Éjszakai / hétvégi energiatakarékos mód</div>
+                <div class="benefit-item">Statisztikai visszajelzés a megjelenített tartalmakról</div>
+                <div class="benefit-item">Érintésmentes, higiénikus információátadás</div>
+            </div>
+            <div class="info-card" style="margin-top: 1rem; background:#faf9fe;">
+                <h3>Hatás a büfé működésére</h3>
+                <p>A személyzet másodpercek alatt módosíthatja az árakat vagy új akciókat indíthat, anélkül hogy papírt kellene nyomtatni. A feltűnő vizuális tartalmak növelik a diákok figyelmét, ezáltal ösztönzik az impulzusvásárlást.</p>
+            </div>
+        </div>
+
+</body>
+</html>
